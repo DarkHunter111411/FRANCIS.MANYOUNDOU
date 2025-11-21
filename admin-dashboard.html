@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Admin - DIGILOWEN</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100">
+    <!-- Admin Header -->
+    <header class="bg-gray-800 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <a href="admin-dashboard.html" class="text-2xl font-bold text-white">DIGILOWEN Admin</a>
+                    <span class="bg-blue-500 text-xs px-2 py-1 rounded">Administrateur</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="adminName" class="text-gray-300"></span>
+                    <a href="index.html" class="text-gray-300 hover:text-white transition duration-300">
+                        <i data-feather="globe" class="w-5 h-5"></i>
+                    </a>
+                    <button onclick="adminLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-300">
+                        Déconnexion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex space-x-8">
+                <a href="admin-dashboard.html" class="admin-nav-link active" data-section="dashboard">
+                    <i data-feather="home" class="w-4 h-4 mr-2"></i>Tableau de bord
+                </a>
+                <a href="#" class="admin-nav-link" data-section="users">
+                    <i data-feather="users" class="w-4 h-4 mr-2"></i>Utilisateurs
+                </a>
+                <a href="#" class="admin-nav-link" data-section="projects">
+                    <i data-feather="briefcase" class="w-4 h-4 mr-2"></i>Projets
+                </a>
+                <a href="#" class="admin-nav-link" data-section="contacts">
+                    <i data-feather="mail" class="w-4 h-4 mr-2"></i>Messages
+                </a>
+                <a href="#" class="admin-nav-link" data-section="analytics">
+                    <i data-feather="bar-chart" class="w-4 h-4 mr-2"></i>Analytics
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Dashboard Stats -->
+        <div id="dashboardSection" class="admin-section">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-blue-100 rounded-lg">
+                            <i data-feather="users" class="w-8 h-8 text-blue-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Utilisateurs</p>
+                            <h3 id="totalUsers" class="text-2xl font-bold">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-green-100 rounded-lg">
+                            <i data-feather="briefcase" class="w-8 h-8 text-green-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Projets</p>
+                            <h3 id="totalProjects" class="text-2xl font-bold">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-purple-100 rounded-lg">
+                            <i data-feather="mail" class="w-8 h-8 text-purple-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Messages</p>
+                            <h3 id="totalContacts" class="text-2xl font-bold">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-orange-100 rounded-lg">
+                            <i data-feather="dollar-sign" class="w-8 h-8 text-orange-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Revenus</p>
+                            <h3 id="totalRevenue" class="text-2xl font-bold">000XAF</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">Derniers Utilisateurs</h3>
+                    <div id="recentUsers" class="space-y-3">
+                        <!-- Users will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold mb-4">Projets Récents</h3>
+                    <div id="recentProjects" class="space-y-3">
+                        <!-- Projects will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Management Section -->
+        <div id="usersSection" class="admin-section hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold">Gestion des Utilisateurs</h3>
+                    <button onclick="exportUsers()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                        <i data-feather="download" class="w-4 h-4 mr-2"></i>Exporter
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="px-4 py-3 text-left">Nom</th>
+                                <th class="px-4 py-3 text-left">Email</th>
+                                <th class="px-4 py-3 text-left">Téléphone</th>
+                                <th class="px-4 py-3 text-left">Entreprise</th>
+                                <th class="px-4 py-3 text-left">Date d'inscription</th>
+                                <th class="px-4 py-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projects Management Section -->
+        <div id="projectsSection" class="admin-section hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold">Gestion des Projets</h3>
+                    <div class="flex space-x-2">
+                        <select id="projectFilter" onchange="filterProjects()" class="border rounded-lg px-3 py-2">
+                            <option value="all">Tous les projets</option>
+                            <option value="submitted">Soumis</option>
+                            <option value="in_progress">En cours</option>
+                            <option value="completed">Terminé</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="px-4 py-3 text-left">Nom</th>
+                                <th class="px-4 py-3 text-left">Type</th>
+                                <th class="px-4 py-3 text-left">Budget</th>
+                                <th class="px-4 py-3 text-left">Délai</th>
+                                <th class="px-4 py-3 text-left">Statut</th>
+                                <th class="px-4 py-3 text-left">Date</th>
+                                <th class="px-4 py-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTable">
+                            <!-- Projects will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacts Management Section -->
+        <div id="contactsSection" class="admin-section hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold">Messages de Contact</h3>
+                    <button onclick="exportContacts()" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-300">
+                        <i data-feather="download" class="w-4 h-4 mr-2"></i>Exporter
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="px-4 py-3 text-left">Nom</th>
+                                <th class="px-4 py-3 text-left">Email</th>
+                                <th class="px-4 py-3 text-left">Service</th>
+                                <th class="px-4 py-3 text-left">Budget</th>
+                                <th class="px-4 py-3 text-left">Date</th>
+                                <th class="px-4 py-3 text-left">Statut</th>
+                                <th class="px-4 py-3 text-left">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contactsTable">
+                            <!-- Contacts will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Section -->
+        <div id="analyticsSection" class="admin-section hidden">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h3 class="text-2xl font-bold mb-6">Analytics et Statistiques</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Répartition des Services</h4>
+                        <div id="servicesChart" class="h-64">
+                            <!-- Chart will be loaded here -->
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold mb-4">Évolution des Inscriptions</h4>
+                        <div id="registrationsChart" class="h-64">
+                            <!-- Chart will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        feather.replace();
+        
+        // Vérifier l'accès admin
+        const adminUser = localStorage.getItem('digilowen_admin_user');
+        if (!adminUser) {
+            window.location.href = 'admin-login.html';
+        } else {
+            const admin = JSON.parse(adminUser);
+            document.getElementById('adminName').textContent = admin.fullName;
+        }
+
+        // Navigation admin
+        document.querySelectorAll('.admin-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.dataset.section;
+                
+                // Mettre à jour la navigation active
+                document.querySelectorAll('.admin-nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Afficher la section correspondante
+                document.querySelectorAll('.admin-section').forEach(s => s.classList.add('hidden'));
+                document.getElementById(section + 'Section').classList.remove('hidden');
+                
+                // Charger les données de la section si nécessaire
+                if (section === 'users') loadUsers();
+                if (section === 'projects') loadProjects();
+                if (section === 'contacts') loadContacts();
+                if (section === 'analytics') loadAnalytics();
+            });
+        });
+
+        // Charger les données du dashboard
+        loadDashboardStats();
+    </script>
+
+    <style>
+        .admin-nav-link {
+            padding: 1rem 0.5rem; /* py-4 px-2 */
+            color: #4B5563; /* text-gray-600 */
+            transition: color 300ms, border-color 300ms; /* transition duration-300 */
+            border-bottom-width: 2px; /* border-b-2 */
+            border-bottom-style: solid;
+            border-bottom-color: transparent; /* border-transparent */
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        .admin-nav-link:hover {
+            color: #2563EB; /* hover:text-blue-600 */
+        }
+        .admin-nav-link.active {
+            color: #2563EB; /* text-blue-600 */
+            border-bottom-color: #2563EB; /* border-blue-600 */
+        }
+        .admin-nav-link i {
+            display: inline-block; /* inline */
+            vertical-align: middle;
+        }
+    </style>
+</body>
+</html>

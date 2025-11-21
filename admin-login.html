@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration - DIGILOWEN</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900">
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full space-y-8">
+            <div>
+                <div class="text-center">
+                    <h1 class="text-4xl font-bold text-white mb-2">DIGILOWEN</h1>
+                    <h2 class="text-3xl font-bold text-white">Administration</h2>
+                    <p class="mt-2 text-gray-400">Accès réservé au personnel</p>
+                </div>
+            </div>
+            <form id="adminLoginForm" class="mt-8 space-y-6 bg-gray-800 p-8 rounded-lg shadow-lg">
+                <div>
+                    <label for="admin-email" class="block text-sm font-medium text-gray-300 mb-2">Email administrateur</label>
+                    <input type="email" id="admin-email" name="email" required 
+                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                
+                <div>
+                    <label for="admin-password" class="block text-sm font-medium text-gray-300 mb-2">Mot de passe</label>
+                    <input type="password" id="admin-password" name="password" required 
+                           class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <div>
+                    <button type="submit" 
+                            class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                        Accéder à l'administration
+                    </button>
+                </div>
+
+                <div class="text-center">
+                    <a href="index.html" class="text-blue-400 hover:text-blue-300 text-sm">Retour au site public</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+
+        // Gestion de la connexion admin
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const email = formData.get('email');
+            const password = formData.get('password');
+
+            // Vérification des identifiants admin
+            if (email === 'francis@digilowen.com' && password === 'FrancisAdmin1114') {
+                // Créer la session admin
+                const adminUser = {
+                    id: 'admin',
+                    email: email,
+                    role: 'admin',
+                    fullName: 'Administrateur DIGILOWEN',
+                    loginTime: new Date().toISOString()
+                };
+                localStorage.setItem('digilowen_admin_user', JSON.stringify(adminUser));
+                showNotification('Connexion administrateur réussie', 'success');
+                setTimeout(() => {
+                    window.location.href = 'admin-dashboard.html';
+                }, 1000);
+            } else {
+                showNotification('Identifiants administrateur incorrects', 'error');
+            }
+        });
+
+        // Vérifier si déjà connecté comme admin
+        const adminUser = localStorage.getItem('digilowen_admin_user');
+        if (adminUser) {
+            window.location.href = 'admin-dashboard.html';
+        }
+    </script>
+</body>
+</html>

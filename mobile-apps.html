@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications Mobiles - DIGILOWEN</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <custom-header></custom-header>
+    
+    <main class="pt-20 min-h-screen">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-green-500 to-green-700 text-white py-16">
+            <div class="container mx-auto px-4">
+                <h1 class="text-4xl font-bold mb-4">Applications Mobiles</h1>
+                <p class="text-xl">Des applications natives et hybrides pour iOS et Android</p>
+            </div>
+        </section>
+
+        <!-- Services Details -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-6">Nos Solutions Mobiles</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i data-feather="smartphone" class="w-6 h-6 text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h3 class="text-xl font-semibold">Applications iOS</h3>
+                                    <p class="text-gray-600">Développement natif avec Swift et Objective-C pour des performances optimales</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i data-feather="tablet" class="w-6 h-6 text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h3 class="text-xl font-semibold">Applications Android</h3>
+                                    <p class="text-gray-600">Création avec Java et Kotlin pour une intégration parfaite</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i data-feather="zap" class="w-6 h-6 text-green-500 mt-1 mr-3"></i>
+                                <div>
+                                    <h3 class="text-xl font-semibold">Applications Hybrides</h3>
+                                    <p class="text-gray-600">Solutions multiplateformes avec React Native et Flutter pour un développement rapide</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <button onclick="startMobileProject()" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300 mr-4">
+                                Démarrer un projet
+                            </button>
+                            <button onclick="contactForMobile()" class="border border-green-600 text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-green-600 hover:text-white transition duration-300">
+                                Nous contacter
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Applications Mobiles" class="w-full h-64 object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- App Types Gallery -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12">Types d'Applications</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-green-100 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="smartphone" class="w-12 h-12 text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Applications Natives</h3>
+                        <p class="text-gray-600">Performances optimales pour chaque plateforme</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-blue-100 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="code" class="w-12 h-12 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Applications Hybrides</h3>
+                        <p class="text-gray-600">Une base de code pour iOS et Android</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-purple-100 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+                            <i data-feather="zap" class="w-12 h-12 text-purple-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Applications Web Progressives</h3>
+                        <p class="text-gray-600">Expérience native dans le navigateur</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        
+        function startMobileProject() {
+            if (window.auth && window.auth.isLoggedIn()) {
+                window.location.href = 'project-form.html?service=mobile';
+            } else {
+                showNotification('Veuillez vous connecter pour démarrer un projet', 'warning');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            }
+        }
+        
+        function contactForMobile() {
+            window.location.href = 'contact.html?service=mobile';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGILOWEN - Solutions Numériques</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <custom-header></custom-header>
+    
+    <main class="min-h-screen">
+        <!-- Hero Section -->
+        <section class="hero-section bg-gradient-to-r from-blue-600 to-purple-700 text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <div class="logo-3d mb-8">
+                    <h1 class="text-6xl font-bold logo-text">DIGILOWEN</h1>
+                </div>
+                <p class="text-xl mb-8">Votre partenaire pour des solutions numériques innovantes</p>
+                <a href="#services" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">
+                    Découvrir nos services
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12">Nos Services</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Web Development -->
+                    <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <div class="service-image h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Développement Web" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3">Développement Web</h3>
+                            <p class="text-gray-600 mb-4">Création de sites web modernes et responsifs avec les dernières technologies</p>
+                            <button onclick="handleServiceClick('web')" class="service-btn inline-block bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition duration-300" data-service="web">
+                                Explorer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Apps -->
+                    <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <div class="service-image h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Applications Mobiles" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3">Applications Mobiles</h3>
+                            <p class="text-gray-600 mb-4">Applications iOS et Android natives et hybrides performantes</p>
+                            <button onclick="handleServiceClick('mobile')" class="service-btn inline-block bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 transition duration-300" data-service="mobile">
+                                Explorer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Digital Marketing -->
+                    <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <div class="service-image h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2015&q=80" alt="Marketing Digital" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3">Marketing Digital</h3>
+                            <p class="text-gray-600 mb-4">Stratégies digitales complètes pour booster votre visibilité en ligne</p>
+                            <button onclick="handleServiceClick('marketing')" class="service-btn inline-block bg-purple-600 text-white px-6 py-2 rounded hover:bg-purple-700 transition duration-300" data-service="marketing">
+                                Explorer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- E-commerce -->
+                    <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <div class="service-image h-48 bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="E-commerce" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3">Solutions E-commerce</h3>
+                            <p class="text-gray-600 mb-4">Boutiques en ligne complètes avec gestion des stocks et paiements sécurisés</p>
+                            <button onclick="handleServiceClick('ecommerce')" class="service-btn inline-block bg-orange-600 text-white px-6 py-2 rounded hover:bg-orange-700 transition duration-300" data-service="ecommerce">
+                                Explorer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- UI/UX Design -->
+                    <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <div class="service-image h-48 bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2064&q=80" alt="UI/UX Design" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3">Design UI/UX</h3>
+                            <p class="text-gray-600 mb-4">Interfaces utilisateur intuitives et expériences utilisateur optimisées</p>
+                            <button onclick="handleServiceClick('design')" class="service-btn inline-block bg-pink-600 text-white px-6 py-2 rounded hover:bg-pink-700 transition duration-300" data-service="design">
+                                Explorer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cloud Solutions -->
+                    <div class="service-card bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <div class="service-image h-48 bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490479eec6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Cloud Solutions" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3">Solutions Cloud</h3>
+                            <p class="text-gray-600 mb-4">Hébergement, stockage et infrastructures cloud sécurisées</p>
+                            <button onclick="handleServiceClick('cloud')" class="service-btn inline-block bg-teal-600 text-white px-6 py-2 rounded hover:bg-teal-700 transition duration-300" data-service="cloud">
+                                Explorer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Preview -->
+        <section class="bg-gray-100 py-16">
+            <div class="container mx-auto px-4">
+                <h2 class="text-4xl font-bold text-center mb-12">Nos Réalisations</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="portfolio-item rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="Projet E-commerce" class="w-full h-48 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-semibold text-lg">Boutique en ligne</h3>
+                            <p class="text-gray-600">Plateforme e-commerce complète</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Application Mobile" class="w-full h-48 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-semibold text-lg">App de Fitness</h3>
+                            <p class="text-gray-600">Application mobile iOS/Android</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item rounded-lg overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Dashboard Analytics" class="w-full h-48 object-cover">
+                        <div class="p-4 bg-white">
+                            <h3 class="font-semibold text-lg">Dashboard Analytics</h3>
+                            <p class="text-gray-600">Tableau de bord en temps réel</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-8">
+                    <a href="portfolio.html" class="inline-block bg-gray-800 text-white px-8 py-3 rounded-full font-semibold hover:bg-black transition duration-300">
+                        Voir tout le portfolio
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        
+        function handleServiceClick(service) {
+            if (window.auth && window.auth.isLoggedIn()) {
+                window.location.href = `project-form.html?service=${service}`;
+            } else {
+                showNotification('Veuillez vous connecter pour accéder à ce service', 'warning');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            }
+        }
+    </script>
+</body>
+</html>

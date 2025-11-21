@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - DIGILOWEN</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <custom-header></custom-header>
+    
+    <main class="pt-20 min-h-screen">
+        <div class="container mx-auto px-4 py-8">
+            <!-- Welcome Section -->
+            <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Bonjour, <span id="userName" class="text-blue-600"></span> !</h1>
+                <p class="text-gray-600">Bienvenue sur votre tableau de bord DIGILOWEN</p>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-blue-500 text-white rounded-lg p-6 text-center hover:bg-blue-600 transition duration-300 cursor-pointer" onclick="window.location.href='project-form.html'">
+                    <i data-feather="plus" class="w-12 h-12 mx-auto mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Nouveau Projet</h3>
+                    <p>Commencez un nouveau projet</p>
+                </div>
+                
+                <div class="bg-green-500 text-white rounded-lg p-6 text-center hover:bg-green-600 transition duration-300 cursor-pointer" onclick="window.location.href='portfolio.html'">
+                    <i data-feather="briefcase" class="w-12 h-12 mx-auto mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Mes Projets</h3>
+                    <p>Voir mes projets en cours</p>
+                </div>
+                
+                <div class="bg-purple-500 text-white rounded-lg p-6 text-center hover:bg-purple-600 transition duration-300 cursor-pointer" onclick="window.location.href='contact.html'">
+                    <i data-feather="mail" class="w-12 h-12 mx-auto mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-2">Support</h3>
+                    <p>Contacter le support</p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Activité Récente</h2>
+                <div id="recentActivity" class="space-y-4">
+                    <!-- Les activités seront chargées dynamiquement -->
+                    <div class="text-center py-8">
+                        <i data-feather="inbox" class="w-16 h-16 text-gray-400 mx-auto mb-4"></i>
+                        <p class="text-gray-500">Aucune activité récente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+        
+        // Charger les données du dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier si l'utilisateur est connecté
+            if (!window.auth || !window.auth.isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Afficher le nom de l'utilisateur
+            const userName = document.getElementById('userName');
+            if (userName && window.auth.currentUser) {
+                userName.textContent = window.auth.currentUser.fullName || window.auth.currentUser.email;
+            }
+            
+            // Charger l'activité récente
+            loadRecentActivity();
+        });
+        
+        function loadRecentActivity() {
+            // Simuler le chargement des activités
+            const activityContainer = document.getElementById('recentActivity');
+            if (activityContainer) {
+                // Ici vous pouvez charger les vraies données depuis la base de données
+                activityContainer.innerHTML = `
+                    <div class="border-l-4 border-blue-500 pl-4 py-2">
+                        <p class="font-semibold">Bienvenue sur DIGILOWEN</p>
+                        <p class="text-sm text-gray-600">Votre compte a été créé avec succès</p>
+                        <p class="text-xs text-gray-500">${new Date().toLocaleDateString('fr-FR')}</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

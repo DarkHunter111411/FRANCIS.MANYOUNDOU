@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - DIGILOWEN</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <custom-header></custom-header>
+    
+    <main class="pt-20 min-h-screen">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-purple-600 to-blue-700 text-white py-16">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-4xl font-bold mb-4">Notre Portfolio</h1>
+                <p class="text-xl">Découvrez nos réalisations et projets réussis</p>
+            </div>
+        </section>
+
+        <!-- Portfolio Filters -->
+        <section class="py-8 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="portfolio-filter active px-6 py-2 rounded-full bg-blue-600 text-white transition duration-300" data-filter="all">
+                        Tous les projets
+                    </button>
+                    <button class="portfolio-filter px-6 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white transition duration-300" data-filter="web">
+                        Sites Web
+                    </button>
+                    <button class="portfolio-filter px-6 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white transition duration-300" data-filter="mobile">
+                        Applications Mobiles
+                    </button>
+                    <button class="portfolio-filter px-6 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white transition duration-300" data-filter="ecommerce">
+                        E-commerce
+                    </button>
+                    <button class="portfolio-filter px-6 py-2 rounded-full bg-gray-200 text-gray-700 hover:bg-blue-600 hover:text-white transition duration-300" data-filter="design">
+                        Design UI/UX
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Grid -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolioGrid">
+                    <!-- Projet 1 - Site Web Corporate -->
+                    <div class="portfolio-item web bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="web">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                                 alt="Site Web Corporate" class="w-full h-48 object-cover transition duration-300 hover:scale-105">
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-blue-600 text-white px-2 py-1 rounded-full text-xs">Site Web</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Site Web Corporate</h3>
+                            <p class="text-gray-600 mb-4">Site vitrine moderne pour une entreprise internationale avec design responsive.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Client: Entreprise ABC</span>
+                                <button onclick="openProjectModal('project1')" class="text-blue-600 hover:text-blue-800 font-semibold">
+                                    Voir les détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 2 - Application Mobile Fitness -->
+                    <div class="portfolio-item mobile bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="mobile">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                                 alt="App Fitness" class="w-full h-48 object-cover transition duration-300 hover:scale-105">
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-green-600 text-white px-2 py-1 rounded-full text-xs">Mobile</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">App Fitness & Nutrition</h3>
+                            <p class="text-gray-600 mb-4">Application mobile de suivi sportif et nutritionnel avec synchronisation wearables.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Client: FitTech Startup</span>
+                                <button onclick="openProjectModal('project2')" class="text-blue-600 hover:text-blue-800 font-semibold">
+                                    Voir les détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 3 - Plateforme E-commerce -->
+                    <div class="portfolio-item ecommerce bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="ecommerce">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                                 alt="Boutique en ligne" class="w-full h-48 object-cover transition duration-300 hover:scale-105">
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-orange-600 text-white px-2 py-1 rounded-full text-xs">E-commerce</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Boutique en ligne Premium</h3>
+                            <p class="text-gray-600 mb-4">Plateforme e-commerce complète avec gestion des stocks et paiements sécurisés.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Client: Fashion Brand</span>
+                                <button onclick="openProjectModal('project3')" class="text-blue-600 hover:text-blue-800 font-semibold">
+                                    Voir les détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 4 - Dashboard Analytics -->
+                    <div class="portfolio-item web bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="web">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                                 alt="Dashboard Analytics" class="w-full h-48 object-cover transition duration-300 hover:scale-105">
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-blue-600 text-white px-2 py-1 rounded-full text-xs">Web App</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Dashboard Analytics</h3>
+                            <p class="text-gray-600 mb-4">Tableau de bord en temps réel avec visualisation de données et rapports automatisés.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Client: SaaS Company</span>
+                                <button onclick="openProjectModal('project4')" class="text-blue-600 hover:text-blue-800 font-semibold">
+                                    Voir les détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 5 - Application de Réservation -->
+                    <div class="portfolio-item mobile bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="mobile">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1565688534245-05d6b5be184a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                                 alt="App Réservation" class="w-full h-48 object-cover transition duration-300 hover:scale-105">
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-green-600 text-white px-2 py-1 rounded-full text-xs">Mobile</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">App de Réservation</h3>
+                            <p class="text-gray-600 mb-4">Application de réservation de services avec système de paiement intégré.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Client: Service Company</span>
+                                <button onclick="openProjectModal('project5')" class="text-blue-600 hover:text-blue-800 font-semibold">
+                                    Voir les détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projet 6 - Design System -->
+                    <div class="portfolio-item design bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300" data-category="design">
+                        <div class="relative overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2064&q=80" 
+                                 alt="Design System" class="w-full h-48 object-cover transition duration-300 hover:scale-105">
+                            <div class="absolute top-4 right-4">
+                                <span class="bg-pink-600 text-white px-2 py-1 rounded-full text-xs">UI/UX Design</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2">Design System Complet</h3>
+                            <p class="text-gray-600 mb-4">Système de design cohérent avec guide de style et composants réutilisables.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500">Client: Tech Startup</span>
+                                <button onclick="openProjectModal('project6')" class="text-blue-600 hover:text-blue-800 font-semibold">
+                                    Voir les détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Load More Button -->
+                <div class="text-center mt-12">
+                    <button id="loadMore" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                        Charger plus de projets
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-4xl font-bold text-blue-600 mb-2" id="projectsCount">50+</div>
+                        <div class="text-gray-600">Projets Réalisés</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-green-600 mb-2" id="clientsCount">30+</div>
+                        <div class="text-gray-600">Clients Satisfaits</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-purple-600 mb-2" id="experienceCount">5+</div>
+                        <div class="text-gray-600">Années d'Expérience</div>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-bold text-orange-600 mb-2" id="teamCount">15+</div>
+                        <div class="text-gray-600">Experts</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Modals -->
+    <div id="projectModals">
+        <!-- Modal Project 1 -->
+        <div id="modal-project1" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-lg max-w-4xl w-full mx-4 max-h-90vh overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-2xl font-bold">Site Web Corporate</h3>
+                        <button onclick="closeProjectModal('project1')" class="text-gray-500 hover:text-gray-700">
+                            <i data-feather="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="Site Web Corporate" class="w-full h-64 object-cover rounded-lg mb-6">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold mb-2">Détails du Projet</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li><strong>Client:</strong> Entreprise ABC</li>
+                                <li><strong>Durée:</strong> 3 mois</li>
+                                <li><strong>Budget:</strong> 15 000€ - 30 000€</li>
+                                <li><strong>Technologies:</strong> React, Node.js, MongoDB</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Fonctionnalités</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• Design responsive moderne</li>
+                                <li>• Système de gestion de contenu</li>
+                                <li>• Formulaire de contact avancé</li>
+                                <li>• Optimisation SEO complète</li>
+                                <li>• Intégration réseaux sociaux</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2">Description</h4>
+                        <p class="text-gray-600">
+                            Création d'un site web corporate moderne pour une entreprise internationale. 
+                            Le site inclut un design responsive, un système de gestion de contenu personnalisé, 
+                            et des fonctionnalités avancées de génération de leads.
+                        </p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4">
+                        <button onclick="closeProjectModal('project1')" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition duration-300">
+                            Fermer
+                        </button>
+                        <button onclick="startSimilarProject('web')" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                            Démarrer un projet similaire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Project 2 -->
+        <div id="modal-project2" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+            <div class="bg-white rounded-lg max-w-4xl w-full mx-4 max-h-90vh overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-2xl font-bold">App Fitness & Nutrition</h3>
+                        <button onclick="closeProjectModal('project2')" class="text-gray-500 hover:text-gray-700">
+                            <i data-feather="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+                    
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                         alt="App Fitness" class="w-full h-64 object-cover rounded-lg mb-6">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-semibold mb-2">Détails du Projet</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li><strong>Client:</strong> FitTech Startup</li>
+                                <li><strong>Durée:</strong> 6 mois</li>
+                                <li><strong>Budget:</strong> 30 000€+</li>
+                                <li><strong>Technologies:</strong> React Native, Firebase, Node.js</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Fonctionnalités</h4>
+                            <ul class="space-y-2 text-gray-600">
+                                <li>• Suivi d'activité physique</li>
+                                <li>• Journal nutritionnel</li>
+                                <li>• Synchronisation wearables</li>
+                                <li>• Programmes d'entraînement</li>
+                                <li>• Communauté sociale</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-2">Description</h4>
+                        <p class="text-gray-600">
+                            Développement d'une application mobile complète de fitness et nutrition 
+                            avec synchronisation des wearables (Apple Watch, Fitbit), suivi en temps réel 
+                            des performances, et communauté sociale pour motiver les utilisateurs.
+                        </p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4">
+                        <button onclick="closeProjectModal('project2')" class="bg-gray-500 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition duration-300">
+                            Fermer
+                        </button>
+                        <button onclick="startSimilarProject('mobile')" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition duration-300">
+                            Démarrer un projet similaire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ajouter les autres modals de la même manière... -->
+    </div>
+
+    <custom-footer></custom-footer>
+
+    <script src="db.js"></script>
+    <script src="auth.js"></script>
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+    <script src="script.js"></script>
+    <script>
+        feather.replace();
+
+        // Portfolio Filtering
+        document.addEventListener('DOMContentLoaded', function() {
+            const filters = document.querySelectorAll('.portfolio-filter');
+            const items = document.querySelectorAll('.portfolio-item');
+            
+            filters.forEach(filter => {
+                filter.addEventListener('click', function() {
+                    // Remove active class from all filters
+                    filters.forEach(f => f.classList.remove('active', 'bg-blue-600', 'text-white'));
+                    filters.forEach(f => f.classList.add('bg-gray-200', 'text-gray-700'));
+                    
+                    // Add active class to clicked filter
+                    this.classList.add('active', 'bg-blue-600', 'text-white');
+                    this.classList.remove('bg-gray-200', 'text-gray-700');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    items.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Load More functionality
+            document.getElementById('loadMore').addEventListener('click', function() {
+                // Simuler le chargement de plus de projets
+                showNotification('Chargement de plus de projets...', 'info');
+                setTimeout(() => {
+                    showNotification('Tous les projets sont affichés', 'success');
+                }, 1000);
+            });
+
+            // Animation des statistiques
+            animateCounters();
+        });
+
+        function animateCounters() {
+            const counters = [
+                { element: 'projectsCount', target: 50, suffix: '+' },
+                { element: 'clientsCount', target: 30, suffix: '+' },
+                { element: 'experienceCount', target: 5, suffix: '+' },
+                { element: 'teamCount', target: 15, suffix: '+' }
+            ];
+
+            counters.forEach(counter => {
+                const element = document.getElementById(counter.element);
+                let current = 0;
+                const increment = counter.target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= counter.target) {
+                        clearInterval(timer);
+                        current = counter.target;
+                    }
+                    element.textContent = Math.floor(current) + counter.suffix;
+                }, 30);
+            });
+        }
+
+        function openProjectModal(projectId) {
+            const modal = document.getElementById(`modal-${projectId}`);
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeProjectModal(projectId) {
+            const modal = document.getElementById(`modal-${projectId}`);
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function startSimilarProject(serviceType) {
+            if (window.auth && window.auth.isLoggedIn()) {
+                window.location.href = `project-form.html?service=${serviceType}`;
+            } else {
+                showNotification('Veuillez vous connecter pour démarrer un projet', 'warning');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1500);
+            }
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('fixed')) {
+                const openModals = document.querySelectorAll('.fixed.flex');
+                openModals.forEach(modal => {
+                    const projectId = modal.id.replace('modal-', '');
+                    closeProjectModal(projectId);
+                });
+            }
+        });
+    </script>
+
+    <style>
+        .portfolio-item {
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .max-h-90vh {
+            max-height: 90vh;
+        }
+        
+        .portfolio-filter.active {
+            background-color: #2563eb;
+            color: white;
+        }
+        
+        /* Animation for portfolio items */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .portfolio-item {
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</body>
+</html>
